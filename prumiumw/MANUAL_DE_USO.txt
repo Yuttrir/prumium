@@ -1,0 +1,38 @@
+MANUAL DE USO - BAIXADOR YOUTUBE + SPOTIFY + LEITOR GEMINI
+============================================================
+
+1. ARQUIVOS DO PACOTE
+- baixar.pyw         : Baixador de YouTube (vídeo/áudio) + fila Spotify -> YouTube + playlists em subpastas.
+- detequitur.pyw     : Leitor de imagem via API Gemini (Ctrl+V / abrir imagem) sem motor OCR local.
+- MANUAL_DE_USO.txt  : Este manual.
+
+2. DEPENDÊNCIAS
+Python:
+  pip install yt-dlp pillow
+
+Ferramenta externa recomendada (para converter áudio em MP3 e mesclar vídeo+áudio):
+  FFmpeg instalado e no PATH do Windows (no rodapé do app deve aparecer "FFmpeg: OK").
+
+3. COMO USAR - LEITOR DE IMAGEM (detequitur.pyw)
+1) Obtenha uma API Key no Google AI Studio.
+2) Abra o app, cole a chave, escolha a versão da API (v1beta ou v1) e o modelo (ex.: gemini-3.5-flash-lite).
+3) Use Win+Shift+S para capturar a tela e aperte Ctrl+V na janela.
+4) Clique em "Ler e Identificar" -> o resultado sai em "Artista - Música" e já vai para o Ctrl+C.
+
+4. COMO USAR - BAIXADOR (baixar.pyw)
+Aba YouTube:
+- Cole o link, escolha Vídeo + Áudio / Vídeo / Áudio e a qualidade.
+- No modo Áudio, escolha uma playlist em "Playlists\..." ou clique em "+ Nova Playlist".
+
+Aba Spotify -> YouTube:
+- Importe por Link público, "Colar Ctrl+C", ".txt/.csv" ou Spotify API.
+- Escolha/crie a playlist em "Playlists\...".
+- Clique em "Identificar no YouTube" e depois em "Baixar Fila".
+
+5. ONDE FICAM AS PASTAS
+Tudo fica dentro desta pasta:
+- VideosYouTube\
+- MusicasYouTube\
+- MusicasYouTube\Playlists\<NomeDaPlaylist>\
+- historico_downloads.json
+- playlists_personalizadas.json
